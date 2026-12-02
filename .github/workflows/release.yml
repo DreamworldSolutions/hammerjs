@@ -23,7 +23,7 @@ jobs:
       github.ref != 'refs/heads/feature/development'
     runs-on: ubuntu-latest
     env:
-      GH_TOKEN: ${{ secrets.GH_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       CIRCLE_PROJECT_REPONAME: ${{ github.event.repository.name }}
       CIRCLE_BRANCH: ${{ github.ref_name }}
     steps:
@@ -39,7 +39,7 @@ jobs:
           echo $CIRCLE_PULL_REQUEST
           if [[ -n ${CIRCLE_PULL_REQUEST} ]]
           then
-            git clone https://${GH_TOKEN}@github.com/DreamworldSolutions/$CIRCLE_PROJECT_REPONAME.git  my-repo
+            git clone https://${GITHUB_TOKEN}@github.com/DreamworldSolutions/$CIRCLE_PROJECT_REPONAME.git  my-repo
           else
             echo "No PR Attached, so not doing anything"
           fi
@@ -53,7 +53,7 @@ jobs:
             git config credential.helper 'cache --timeout=120'
             git config user.email "dw-devops@dreamworld.solutions"
             git config user.name "DW Devops"
-            git remote set-url --push origin https://${GH_TOKEN}@github.com/DreamworldSolutions/$CIRCLE_PROJECT_REPONAME.git
+            git remote set-url --push origin https://${GITHUB_TOKEN}@github.com/DreamworldSolutions/$CIRCLE_PROJECT_REPONAME.git
             (git checkout -b feature/development origin/master || true)
             (git pull origin feature/development || true)
             git merge origin/$CIRCLE_BRANCH --no-ff --no-edit
